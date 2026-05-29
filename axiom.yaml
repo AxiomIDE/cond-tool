@@ -1,0 +1,33 @@
+name: axiom-official/cond-tool
+version: 0.1.0
+language: python
+description: |
+    Agent-tool-loop slice 4 / GAP-1 probe (backlog/agent-tool-loop/PLAN.md).
+
+    Holds CondAdd, a mutation_capable node that splices identity-demo's Identity
+    into the running graph behind a CONDITIONAL dispatch edge (fires only when
+    the carried Pulse.text == "fire"). Proves a mutation-added edge can carry a
+    structural condition that the platform compiles and evaluates — the GAP-1
+    capability. With input text="fire" Identity runs and the flow completes; with
+    any other text the conditional edge is gated off and Identity never fires.
+author: Axiom Official
+license: MIT
+tags:
+    - demo
+    - mutation
+    - agent-tool-loop
+    - gap-1
+nodes:
+    - name: CondAdd
+      description: |
+        Emits a MutationBatch adding Identity + a conditional edge
+        CondAdd->Identity (condition: text == "fire"). Runs once per top-level
+        invocation (ADR-051 resume-from-emitter).
+      input: Pulse
+      output: Pulse
+      mutation_capable: true
+imports:
+    - package: axiom-official/mutation-demo-messages
+      version: 0.1.0
+      messages:
+        - Pulse
