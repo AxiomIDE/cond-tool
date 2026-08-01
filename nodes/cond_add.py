@@ -17,7 +17,7 @@ ADDED_PACKAGE_VERSION = "0.1.0"
 def cond_add(ax: AxiomContext, input: Pulse) -> Pulse:
     try:
         new_iid = ax.mutation.flow.add_node(
-            package=ADDED_PACKAGE, version=ADDED_PACKAGE_VERSION
+            package=ADDED_PACKAGE, version=ADDED_PACKAGE_VERSION, node_name="Identity"
         )
         pos = ax.reflection.flow.position
         # GAP-1: conditional dispatch edge. Identity only fires when the
